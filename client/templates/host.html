@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>知识大闯关 - 游戏控制</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+</head>
+<body class="bg-gradient-to-br from-indigo-50 to-purple-50 min-h-screen">
+    <div class="container">
+        <!-- 导航栏 -->
+        <nav class="navbar navbar-expand-lg navbar-light mb-6">
+            <div class="container-fluid">
+                <a class="navbar-brand d-flex align-items-center" href="/">
+                    <i class="bi bi-puzzle text-indigo-600 fs-2 me-2"></i>
+                    <span class="font-bold text-xl text-indigo-600">知识大闯关</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="切换导航">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <div class="navbar-nav">
+                        <a class="nav-link" href="/">首页</a>
+                        <a class="nav-link" href="/create">创建游戏</a>
+                        <a class="nav-link" href="/join">加入游戏</a>
+                        <a class="nav-link active" href="/statistics">游戏统计</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        
+        <header class="text-center my-8 animate-pulse">
+            <h1 id="quizTitle" class="display-4 mb-4">游戏控制中心</h1>
+            <p class="lead text-gray-600 max-w-2xl mx-auto">管理您的问答游戏，控制游戏流程，查看参与者状态</p>
+        </header>
+        
+        <main>
+            <!-- 准备界面 -->
+            <div id="preparationScreen" class="text-center py-6">
+                <div class="row gap-6">
+                    <div class="col-md-6">
+                        <div class="card shadow-lg transform transition-all duration-300 hover:shadow-xl">
+                            <div class="card-header bg-gradient-to-r from-indigo-600 to-purple-600 text-white">
+                                <h2 class="h4 font-bold">参与者列表</h2>
+                            </div>
+                            <div class="card-body">
+                                <ul id="participantList" class="list-group">
+                                    <!-- 参与者列表将通过JavaScript动态生成 -->
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <div class="card shadow-lg transform transition-all duration-300 hover:shadow-xl">
+                            <div class="card-header bg-gradient-to-r from-indigo-600 to-purple-600 text-white">
+                                <h2 class="h4 font-bold">游戏控制</h2>
+                            </div>
+                            <div class="card-body">
+                                <div class="mb-4">
+                                    <p class="lead">请让所有参与者加入游戏，然后点击开始按钮。</p>
+                                    <p class="text-muted">游戏代码: <span id="displayQuizCode" class="font-mono" style="letter-spacing: 0.3rem;"></span></p>
+                                </div>
+                                <button id="startGameBtn" class="btn btn-success btn-lg py-2 px-6 transition-all duration-300 transform hover:scale-105">
+                                    <i class="bi bi-play-circle me-2"></i> 开始游戏
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 游戏进行界面 -->
+            <div id="gameScreen" class="d-none">
+                <div class="row gap-6">
+                    <div class="col-md-8">
+                        <div class="card shadow-lg transform transition-all duration-300 hover:shadow-xl">
+                            <div class="card-header bg-gradient-to-r from-indigo-600 to-purple-600 text-white d-flex justify-content-between">
+                                <span id="hostQuestionNumber">问题 1</span>
+                                <span id="hostTimer">30</span>
+                            </div>
+                            <div class="card-body">
+                                <h2 id="hostQuestionText" class="text-center mb-6"></h2>
+                                <div id="hostOptions" class="options-grid">
+                                    <!-- 选项将通过JavaScript动态生成 -->
+                                </div>
+                                <div id="answerStats" class="mt-6 d-none">
+                                    <h3 class="text-center mb-3">答案统计</h3>
+                                    <div class="stats-container">
+                                        <!-- 答案统计将通过JavaScript动态生成 -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4">
+                        <div class="card shadow-lg transform transition-all duration-300 hover:shadow-xl h-full">
+                            <div class="card-header bg-gradient-to-r from-indigo-600 to-purple-600 text-white">
+                                <h2 class="h4 font-bold">实时分数</h2>
+                            </div>
+                            <div class="card-body">
+                                <ul id="liveScores" class="list-group max-h-80 overflow-y-auto">
+                                    <!-- 实时分数将通过JavaScript动态生成 -->
+                                </ul>
+                                <button id="nextQuestionBtn" class="btn btn-primary btn-lg w-100 mt-4 d-none py-2 px-6 transition-all duration-300 transform hover:scale-105">
+                                    <i class="bi bi-arrow-right-circle me-2"></i> 下一题
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 游戏结束界面 -->
+            <div id="hostGameOverScreen" class="d-none">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <div class="card shadow-lg transform transition-all duration-300 hover:shadow-xl">
+                            <div class="card-header bg-gradient-to-r from-indigo-600 to-purple-600 text-white text-center">
+                                <h2>游戏结束!</h2>
+                            </div>
+                            <div class="card-body">
+                                <h3 class="text-center mb-4">最终排名</h3>
+                                <div id="hostLeaderboard" class="leaderboard">
+                                    <!-- 排行榜将通过JavaScript动态生成 -->
+                                </div>
+                                <div class="text-center mt-6">
+                                    <a href="/" class="btn btn-primary btn-lg py-2 px-6 transition-all duration-300 transform hover:scale-105">
+                                        <i class="bi bi-house me-2"></i> 返回首页
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <footer class="text-center mt-12 text-gray-500">
+            <p>&copy; 2023 知识大闯关 | 让学习变得更有趣</p>
+        </footer>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/socket.io-client@4.5.4/dist/socket.io.min.js"></script>
+    <script src="/static/js/host.js"></script>
+</body>
+</html>

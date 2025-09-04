@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>知识大闯关 - 加入游戏</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+</head>
+<body class="bg-gradient-to-br from-indigo-50 to-purple-50 min-h-screen">
+    <div class="container">
+        <!-- 导航栏 -->
+        <nav class="navbar navbar-expand-lg navbar-light mb-6">
+            <div class="container-fluid">
+                <a class="navbar-brand d-flex align-items-center" href="/">
+                    <i class="bi bi-puzzle text-indigo-600 fs-2 me-2"></i>
+                    <span class="font-bold text-xl text-indigo-600">知识大闯关</span>
+                </a>
+                <!-- 移动端汉堡菜单按钮 -->
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="切换导航">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <!-- 导航菜单 -->
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <div class="navbar-nav">
+                        <a class="nav-link" href="/">首页</a>
+                        <a class="nav-link" href="/create">创建游戏</a>
+                        <a class="nav-link active" href="/join">加入游戏</a>
+                        <a class="nav-link" href="/statistics">游戏统计</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        
+        <header class="text-center my-8 animate-pulse">
+            <h1 class="display-4 mb-4">加入问答游戏</h1>
+            <p class="lead text-gray-600 max-w-2xl mx-auto">输入游戏代码，开始参与互动问答挑战，与小伙伴一起学习成长！</p>
+        </header>
+        
+        <main>
+            <div class="row justify-content-center">
+                <div class="col-md-6">
+                    <div class="card shadow-lg transform transition-all duration-300 hover:-translate-y-2 hover:shadow-xl">
+                        <div class="card-header bg-gradient-to-r from-indigo-600 to-purple-600 text-white text-center py-4">
+                            <h2 class="h4 font-bold">准备加入挑战</h2>
+                        </div>
+                        <div class="card-body p-6">
+                            <form id="joinQuizForm">
+                                <div class="mb-6">
+                                    <label for="quizCode" class="form-label text-gray-700 font-medium">游戏代码</label>
+                                    <div class="relative">
+                                        <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400">
+                                            <i class="bi bi-key"></i>
+                                        </span>
+                                        <input type="text" class="form-control text-center pl-10 pr-4 py-3" id="quizCode" placeholder="输入6位游戏代码" maxlength="6" style="font-size: 1.5rem; letter-spacing: 0.5rem;" required>
+                                    </div>
+                                    <div class="form-text text-center mt-2 text-gray-500">输入主持人提供的6位游戏代码</div>
+                                </div>
+                                
+                                <div class="mb-8">
+                                    <label for="participantName" class="form-label text-gray-700 font-medium">您的名称</label>
+                                    <div class="relative">
+                                        <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400">
+                                            <i class="bi bi-person"></i>
+                                        </span>
+                                        <input type="text" class="form-control pl-10" id="participantName" placeholder="输入您的名称" required>
+                                    </div>
+                                </div>
+                                
+                                <div class="text-center">
+                                    <button type="submit" class="btn btn-success btn-lg w-full py-3 transition-all duration-300 transform hover:scale-105">
+                                        <i class="bi bi-door-open me-2"></i> 加入游戏
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <footer class="text-center mt-12 text-gray-500">
+            <p>&copy; 2023 知识大闯关 | 让学习变得更有趣</p>
+        </footer>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/socket.io-client@4.5.4/dist/socket.io.min.js"></script>
+    <script src="/static/js/join.js"></script>
+</body>
+</html>

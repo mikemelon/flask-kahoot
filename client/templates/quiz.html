@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>知识大闯关 - 参与者</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+</head>
+<body class="bg-gradient-to-br from-indigo-50 to-purple-50 min-h-screen">
+    <div class="container">
+        <!-- 导航栏 -->
+        <nav class="navbar navbar-expand-lg navbar-light mb-6">
+            <div class="container-fluid">
+                <a class="navbar-brand d-flex align-items-center" href="/">
+                    <i class="bi bi-puzzle text-indigo-600 fs-2 me-2"></i>
+                    <span class="font-bold text-xl text-indigo-600">知识大闯关</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="切换导航">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <div class="navbar-nav">
+                        <a class="nav-link" href="/">首页</a>
+                        <a class="nav-link" href="/create">创建游戏</a>
+                        <a class="nav-link" href="/join">加入游戏</a>
+                        <a class="nav-link" href="/statistics">游戏统计</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        
+        <header class="text-center my-8 animate-pulse">
+            <h1 id="quizTitle" class="display-4 mb-4">知识大闯关</h1>
+            <p class="lead text-gray-600 max-w-2xl mx-auto">与小伙伴一起参与问答挑战，测试你的知识水平</p>
+        </header>
+        
+        <main>
+            <!-- 游戏等待界面 -->
+            <div id="waitingScreen" class="text-center py-10">
+                <div class="spinner-border text-indigo-600" style="width: 5rem; height: 5rem;" role="status">
+                    <span class="visually-hidden">加载中...</span>
+                </div>
+                <h2 class="mt-4 text-gray-700">等待主持人开始游戏</h2>
+            </div>
+            
+            <!-- 问题展示界面 -->
+            <div id="questionScreen" class="d-none">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <div class="card shadow-lg transform transition-all duration-300 hover:shadow-xl">
+                            <div class="card-header bg-gradient-to-r from-indigo-600 to-purple-600 text-white d-flex justify-content-between">
+                                <span id="questionNumber" class="font-medium">问题 1</span>
+                                <span id="timer" class="timer-display font-mono font-bold text-xl">30</span>
+                            </div>
+                            <div class="card-body p-6">
+                                <h2 id="questionText" class="text-center mb-6 text-gray-800"></h2>
+                                <div class="options-grid space-y-4">
+                                    <!-- 选项将通过JavaScript动态生成 -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 答案反馈界面 -->
+            <div id="answerFeedbackScreen" class="d-none text-center py-10">
+                <div id="correctFeedback" class="d-none">
+                    <div class="alert alert-success" role="alert">
+                        <h2 class="display-4">正确!</h2>
+                        <p class="lead">太棒了，加10分！</p>
+                    </div>
+                </div>
+                <div id="incorrectFeedback" class="d-none">
+                    <div class="alert alert-danger" role="alert">
+                        <h2 class="display-4">错误!</h2>
+                        <p class="lead">正确答案是: <span id="correctAnswer"></span></p>
+                    </div>
+                </div>
+                <div class="mt-4" id="newScoreDisplay">
+                    <h3>当前分数: <span id="newScore" class="text-indigo-600 font-bold"></span></h3>
+                </div>
+            </div>
+            
+            <!-- 游戏结束界面 -->
+            <div id="gameOverScreen" class="d-none">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <div class="card shadow-lg transform transition-all duration-300 hover:shadow-xl">
+                            <div class="card-header bg-gradient-to-r from-indigo-600 to-purple-600 text-white text-center py-4">
+                                <h2>游戏结束!</h2>
+                            </div>
+                            <div class="card-body p-6">
+                                <h3 class="text-center mb-4">最终排名</h3>
+                                <div id="leaderboard" class="leaderboard">
+                                    <!-- 排行榜将通过JavaScript动态生成 -->
+                                </div>
+                                <div class="text-center mt-6">
+                                    <a href="/" class="btn btn-primary btn-lg py-2 px-6 transition-all duration-300 transform hover:scale-105">
+                                        <i class="bi bi-house me-2"></i> 返回首页
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <footer class="text-center mt-12 text-gray-500">
+            <p>&copy; 2023 知识大闯关 | 让学习变得更有趣</p>
+        </footer>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/socket.io-client@4.5.4/dist/socket.io.min.js"></script>
+    <script src="/static/js/quiz.js"></script>
+</body>
+</html>

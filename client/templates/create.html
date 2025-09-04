@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>知识大闯关 - 创建游戏</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+</head>
+<body class="bg-gradient-to-br from-indigo-50 to-purple-50 min-h-screen">
+    <div class="container">
+        <!-- 导航栏 -->
+        <nav class="navbar navbar-expand-lg navbar-light mb-6">
+            <div class="container-fluid">
+                <a class="navbar-brand d-flex align-items-center" href="/">
+                    <i class="bi bi-puzzle text-indigo-600 fs-2 me-2"></i>
+                    <span class="font-bold text-xl text-indigo-600">知识大闯关</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="切换导航">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <div class="navbar-nav">
+                        <a class="nav-link" href="/">首页</a>
+                        <a class="nav-link active" href="/create">创建游戏</a>
+                        <a class="nav-link" href="/join">加入游戏</a>
+                        <a class="nav-link" href="/statistics">游戏统计</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        
+        <header class="text-center my-8 animate-pulse">
+            <h1 class="display-4 mb-4">创建问答游戏</h1>
+            <p class="lead text-gray-600 max-w-2xl mx-auto">设计您的自定义问答游戏，挑战您的朋友和同学</p>
+        </header>
+        
+        <main>
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <div class="card shadow-lg transform transition-all duration-300 hover:shadow-xl">
+                        <div class="card-header bg-gradient-to-r from-indigo-600 to-purple-600 text-white py-4">
+                            <h2 class="h4 font-bold text-center">游戏基本信息</h2>
+                        </div>
+                        <div class="card-body p-6">
+                            <form id="createQuizForm">
+                                <div class="mb-6">
+                                    <div class="row items-center">
+                                        <div class="col-md-3">
+                                            <label for="quizTitle" class="form-label text-gray-700 font-medium mb-0">游戏标题</label>
+                                        </div>
+                                        <div class="col-md-9">
+                                            <div class="input-group">
+                                                <span class="input-group-text text-gray-400 bg-white border-right-0">
+                                                    <i class="bi bi-card-heading"></i>
+                                                </span>
+                                                <input type="text" class="form-control rounded-start-0" id="quizTitle" placeholder="输入游戏标题" required>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-6">
+                                    <div class="row items-center">
+                                        <div class="col-md-3">
+                                            <label for="createdBy" class="form-label text-gray-700 font-medium mb-0">您的名称</label>
+                                        </div>
+                                        <div class="col-md-9">
+                                            <div class="input-group">
+                                                <span class="input-group-text text-gray-400 bg-white border-right-0">
+                                                    <i class="bi bi-person"></i>
+                                                </span>
+                                                <input type="text" class="form-control rounded-start-0" id="createdBy" placeholder="输入您的名称" required>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-8">
+                                    <label class="form-label text-gray-700 font-medium block mb-3">游戏设置</label>
+                                    <div class="row gap-4">
+                                        <div class="col-md-6">
+                                            <div class="row items-center">
+                                                <div class="col-md-4">
+                                                    <label for="questionTimeLimit" class="form-label block text-gray-700 mb-0">每题限时(秒)</label>
+                                                </div>
+                                                <div class="col-md-8">
+                                                    <div class="input-group">
+                                                        <span class="input-group-text text-gray-400 bg-white border-right-0">
+                                                            <i class="bi bi-clock"></i>
+                                                        </span>
+                                                        <input type="number" class="form-control rounded-start-0" id="questionTimeLimit" min="5" max="120" value="30" required>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="row items-center">
+                                                <div class="col-md-4">
+                                                    <label for="pointSystem" class="form-label block text-gray-700 mb-0">计分方式</label>
+                                                </div>
+                                                <div class="col-md-8">
+                                                    <div class="input-group">
+                                                        <span class="input-group-text text-gray-400 bg-white border-right-0">
+                                                            <i class="bi bi-trophy"></i>
+                                                        </span>
+                                                        <select class="form-control rounded-start-0" id="pointSystem">
+                                                            <option value="time-based">基于时间</option>
+                                                            <option value="fixed">固定分值</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div id="questionsContainer">
+                                    <div class="question-block mb-6 p-4 border border-gray-200 rounded-lg shadow-sm">
+                                        <div class="flex justify-between items-center mb-3">
+                                            <h4 class="text-lg font-semibold text-gray-700">问题 1</h4>
+                                            <button type="button" class="delete-question-btn text-red-500 hover:text-red-700 transition-colors">
+                                                <i class="bi bi-trash"></i> 删除
+                                            </button>
+                                        </div>
+                                        <div class="mb-4">
+                                            <div class="row items-center">
+                                                <div class="col-md-2">
+                                                    <label for="questionText1" class="form-label block text-gray-700 mb-0">问题内容</label>
+                                                </div>
+                                                <div class="col-md-10">
+                                                    <div class="input-group">
+                                                        <span class="input-group-text text-gray-400 bg-white border-right-0">
+                                                            <i class="bi bi-question-circle"></i>
+                                                        </span>
+                                                        <input type="text" class="form-control question-text rounded-start-0" id="questionText1" placeholder="输入问题内容" required>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="options-container">
+                                            <div class="option mb-3">
+                                                <div class="row items-center">
+                                                    <div class="col-md-2">
+                                                        <label for="optionA1" class="form-label block text-gray-700 mb-0">选项 A</label>
+                                                    </div>
+                                                    <div class="col-md-9">
+                                                        <div class="input-group">
+                                                            <span class="input-group-text text-gray-400 bg-white border-right-0">
+                                                                <i class="bi bi-square"></i>
+                                                            </span>
+                                                            <input type="text" class="form-control option-text rounded-start-0" id="optionA1" placeholder="输入选项内容" required>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-1 text-center">
+                                                        <input type="radio" name="correctOption1" value="A" required>
+                                                        <label class="form-label ml-1 text-gray-700">正确</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="option mb-3">
+                                                <div class="row items-center">
+                                                    <div class="col-md-2">
+                                                        <label for="optionB1" class="form-label block text-gray-700 mb-0">选项 B</label>
+                                                    </div>
+                                                    <div class="col-md-9">
+                                                        <div class="input-group">
+                                                            <span class="input-group-text text-gray-400 bg-white border-right-0">
+                                                                <i class="bi bi-square"></i>
+                                                            </span>
+                                                            <input type="text" class="form-control option-text rounded-start-0" id="optionB1" placeholder="输入选项内容" required>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-1 text-center">
+                                                        <input type="radio" name="correctOption1" value="B" required>
+                                                        <label class="form-label ml-1 text-gray-700">正确</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="option mb-3">
+                                                <div class="row items-center">
+                                                    <div class="col-md-2">
+                                                        <label for="optionC1" class="form-label block text-gray-700 mb-0">选项 C</label>
+                                                    </div>
+                                                    <div class="col-md-9">
+                                                        <div class="input-group">
+                                                            <span class="input-group-text text-gray-400 bg-white border-right-0">
+                                                                <i class="bi bi-square"></i>
+                                                            </span>
+                                                            <input type="text" class="form-control option-text rounded-start-0" id="optionC1" placeholder="输入选项内容" required>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-1 text-center">
+                                                        <input type="radio" name="correctOption1" value="C" required>
+                                                        <label class="form-label ml-1 text-gray-700">正确</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="option mb-3">
+                                                <div class="row items-center">
+                                                    <div class="col-md-2">
+                                                        <label for="optionD1" class="form-label block text-gray-700 mb-0">选项 D</label>
+                                                    </div>
+                                                    <div class="col-md-9">
+                                                        <div class="input-group">
+                                                            <span class="input-group-text text-gray-400 bg-white border-right-0">
+                                                                <i class="bi bi-square"></i>
+                                                            </span>
+                                                            <input type="text" class="form-control option-text rounded-start-0" id="optionD1" placeholder="输入选项内容" required>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-1 text-center">
+                                                        <input type="radio" name="correctOption1" value="D" required>
+                                                        <label class="form-label ml-1 text-gray-700">正确</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="mt-8 mb-6">
+                                    <button type="button" id="addQuestionBtn" class="btn btn-primary py-2 px-4 transition-all duration-300 transform hover:scale-105">
+                                        <i class="bi bi-plus-circle me-2"></i> 添加问题
+                                    </button>
+                                </div>
+                                
+                                <div class="text-center mt-6">
+                                    <button type="submit" class="btn btn-success btn-lg py-2 px-6 transition-all duration-300 transform hover:scale-105">
+                                        <i class="bi bi-check-circle me-2"></i> 创建游戏
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <footer class="text-center mt-12 text-gray-500">
+            <p>&copy; 2023 知识大闯关 | 让学习变得更有趣</p>
+        </footer>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/socket.io-client@4.5.4/dist/socket.io.min.js"></script>
+    <script src="/static/js/create.js"></script>
+</body>
+</html>

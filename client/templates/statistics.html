@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>知识大闯关 - 游戏统计</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="bg-gradient-to-br from-indigo-50 to-purple-50 min-h-screen">
+    <div class="container">
+        <!-- 导航栏 -->
+        <nav class="navbar navbar-expand-lg navbar-light mb-6">
+            <div class="container-fluid">
+                <a class="navbar-brand d-flex align-items-center" href="/">
+                    <i class="bi bi-puzzle text-indigo-600 fs-2 me-2"></i>
+                    <span class="font-bold text-xl text-indigo-600">知识大闯关</span>
+                </a>
+                <div class="navbar-nav">
+                    <a class="nav-link" href="/">首页</a>
+                    <a class="nav-link" href="/create">创建游戏</a>
+                    <a class="nav-link" href="/join">加入游戏</a>
+                    <a class="nav-link active" href="/statistics">游戏统计</a>
+                </div>
+            </div>
+        </nav>
+        
+        <header class="text-center my-8 animate-pulse">
+            <h1 class="display-4 mb-4">游戏统计中心</h1>
+            <p class="lead text-gray-600 max-w-2xl mx-auto">查看您的游戏历史和详细统计数据，了解您的学习进度</p>
+        </header>
+
+        <!-- 主要内容区域 -->
+        <div class="row gap-6">
+            <!-- 左侧游戏列表 -->
+            <div class="col-md-4">
+                <div class="bg-white rounded-xl shadow-md hover:shadow-lg transition-all duration-300 p-6 border border-gray-100">
+                    <h2 class="h4 mb-4 flex items-center text-indigo-700 font-semibold">
+                        <i class="bi bi-history-circle me-2"></i> 游戏历史
+                    </h2>
+                    <div class="list-group gap-2" id="quizList">
+                        <!-- 游戏列表将通过JavaScript动态加载 -->
+                        <div class="text-center text-gray-500 py-4" id="loadingMessage">
+                            <div class="spinner-border text-indigo-500" role="status">
+                                <span class="visually-hidden">加载中...</span>
+                            </div>
+                            <p class="mt-2">正在加载游戏列表</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右侧统计详情 -->
+            <div class="col-md-8">
+                <div class="bg-white rounded-xl shadow-md p-6 border border-gray-100" id="statisticsContent">
+                    <div class="text-center text-gray-500 py-12" id="noQuizSelected">
+                        <div class="mb-4 inline-block p-4 bg-indigo-50 rounded-full">
+                            <i class="bi bi-bar-chart-line text-4xl text-indigo-600"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-700">选择一个游戏</h3>
+                        <p class="mt-2 max-w-md mx-auto">从左侧列表中选择一个游戏，查看详细的统计数据和分析结果</p>
+                    </div>
+
+                    <!-- 统计详情将通过JavaScript动态加载 -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/socket.io-client@4.5.4/dist/socket.io.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 初始化Socket.IO连接
+            const socket = io();
+            
+            // 加载游戏列表
+            loadQuizList();
+
+            // 加载游戏列表函数
+            function loadQuizList() {
+                fetch('/api/quizzes')
+                    .then(response => response.json())
+                    .then(quizzes => {
+                        const quizList = document.getElementById('quizList');
+                        const loadingMessage = document.getElementById('loadingMessage');
+                        
+                        // 隐藏加载消息
+                        loadingMessage.style.display = 'none';
+                        
+                        if (quizzes.length === 0) {
+                            quizList.innerHTML += `
+                                <div class="list-group-item text-center text-muted">
+                                    暂无已完成的游戏
+                                </div>
+                            `;
+                        } else {
+                            // 生成游戏列表项
+                            quizzes.forEach(quiz => {
+                                const listItem = document.createElement('a');
+                                listItem.href = '#';
+                                listItem.className = 'list-group-item list-group-item-action rounded-lg border border-gray-200 hover:border-indigo-300 transition-all duration-200';
+                                listItem.dataset.quizCode = quiz.code;
+                                listItem.innerHTML = `
+                                    <div class="d-flex w-100 justify-content-between">
+                                        <h5 class="mb-1 text-indigo-700 font-medium">${quiz.title}</h5>
+                                        <span class="text-sm text-gray-500">${formatDate(quiz.created_at)}</span>
+                                    </div>
+                                    <p class="mb-1 text-sm text-gray-600">由 ${quiz.created_by} 创建</p>
+                                    <div class="text-xs text-gray-500">
+                                        <span class="me-2"><i class="bi bi-people"></i> ${quiz.participant_count} 人参与</span>
+                                        <span><i class="bi bi-question-circle"></i> ${quiz.question_count} 个问题</span>
+                                    </div>
+                                `;
+                                    
+                                listItem.addEventListener('click', function(e) {
+                                    e.preventDefault();
+                                    
+                                    // 移除其他项的选中状态
+                                    document.querySelectorAll('.list-group-item').forEach(item => {
+                                        item.classList.remove('active');
+                                    });
+                                    
+                                    // 添加当前项的选中状态
+                                    this.classList.add('active');
+                                    
+                                    // 加载游戏统计数据
+                                    loadQuizStatistics(quiz.code);
+                                });
+                                
+                                quizList.appendChild(listItem);
+                            });
+                        }
+                    })
+                    .catch(error => {
+                        console.error('加载游戏列表失败:', error);
+                        const quizList = document.getElementById('quizList');
+                        const loadingMessage = document.getElementById('loadingMessage');
+                        
+                        loadingMessage.style.display = 'none';
+                        quizList.innerHTML += `
+                            <div class="list-group-item text-center text-danger">
+                                加载失败，请刷新页面重试
+                            </div>
+                        `;
+                    });
+            }
+
+            // 加载游戏统计数据函数
+            function loadQuizStatistics(quizCode) {
+                const statisticsContent = document.getElementById('statisticsContent');
+                const noQuizSelected = document.getElementById('noQuizSelected');
+                
+                // 隐藏无选择提示
+                noQuizSelected.style.display = 'none';
+                
+                // 显示加载状态
+                statisticsContent.innerHTML = `
+                    <div class="text-center text-muted py-10">
+                        <i class="bi bi-spinner bi-spin display-4 mb-3 text-primary"></i>
+                        <h3>加载统计数据中...</h3>
+                    </div>
+                `;
+                
+                fetch(`/api/quiz/${quizCode}/statistics`)
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error('获取统计数据失败');
+                        }
+                        return response.json();
+                    })
+                    .then(statistics => {
+                        renderQuizStatistics(statistics);
+                    })
+                    .catch(error => {
+                        console.error('加载统计数据失败:', error);
+                        statisticsContent.innerHTML = `
+                            <div class="text-center text-danger py-10">
+                                <i class="bi bi-exclamation-circle display-4 mb-3"></i>
+                                <h3>加载失败</h3>
+                                <p>请刷新页面重试</p>
+                            </div>
+                        `;
+                    });
+            }
+
+            // 渲染游戏统计数据函数
+            function renderQuizStatistics(statistics) {
+                const statisticsContent = document.getElementById('statisticsContent');
+                
+                // 生成总体统计HTML
+                let html = `
+                    <h2 class="h4 mb-4 text-indigo-700 font-semibold">
+                        <i class="bi bi-info-circle me-2"></i> 游戏信息
+                    </h2>
+                    <div class="bg-gradient-to-r from-indigo-50 to-purple-50 rounded-xl p-5 mb-6 border border-gray-100 shadow-sm">
+                        <div class="row">
+                            <div class="col-md-4 mb-3 mb-md-0">
+                                <h5 class="text-xl font-bold text-indigo-800">${statistics.quiz_title}</h5>
+                                <p class="text-gray-600 font-mono">游戏代码: ${statistics.quiz_code}</p>
+                            </div>
+                            <div class="col-md-4 mb-3 mb-md-0">
+                                <p class="mb-1 text-gray-700"><i class="bi bi-person text-indigo-500"></i> 创建者: ${statistics.created_by}</p>
+                                <p class="mb-1 text-gray-700"><i class="bi bi-clock text-indigo-500"></i> 创建时间: ${formatDate(statistics.created_at)}</p>
+                            </div>
+                            <div class="col-md-4">
+                                <p class="mb-1 text-gray-700"><i class="bi bi-people text-indigo-500"></i> 参与人数: ${statistics.total_participants}</p>
+                                <p class="mb-1 text-gray-700"><i class="bi bi-question-circle text-indigo-500"></i> 问题数量: ${statistics.total_questions}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                // 生成排行榜HTML
+                html += `
+                    <h2 class="h4 mb-4 text-indigo-700 font-semibold">
+                        <i class="bi bi-trophy me-2"></i> 排行榜
+                    </h2>
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden mb-6 border border-gray-100">
+                        <div class="p-5">
+                            <table class="table">
+                                <thead>
+                                    <tr class="text-gray-700">
+                                        <th scope="col" class="w-15">排名</th>
+                                        <th scope="col">参与者</th>
+                                        <th scope="col">得分</th>
+                                        <th scope="col">正确答案</th>
+                                        <th scope="col">正确率</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                `;
+
+                // 添加排行榜数据
+                statistics.leaderboard.forEach((participant, index) => {
+                    const accuracyRate = participant.total_answers > 0 
+                        ? ((participant.correct_answers / participant.total_answers) * 100).toFixed(1) 
+                        : 0;
+                    
+                    let rankClass = '';
+                    let rankIcon = '';
+                    
+                    if (index === 0) {
+                        rankClass = 'bg-gradient-to-r from-yellow-50 to-orange-50';
+                        rankIcon = '<i class="bi bi-trophy-fill text-yellow-500 me-2"></i>';
+                    } else if (index === 1) {
+                        rankClass = 'bg-gradient-to-r from-gray-50 to-gray-100';
+                        rankIcon = '<i class="bi bi-trophy text-gray-500 me-2"></i>';
+                    } else if (index === 2) {
+                        rankClass = 'bg-gradient-to-r from-amber-50 to-yellow-50';
+                        rankIcon = '<i class="bi bi-award text-amber-700 me-2"></i>';
+                    } else {
+                        rankIcon = `<span class="text-gray-600 me-2">${index + 1}</span>`;
+                    }
+                    
+                    html += `
+                        <tr class="${rankClass} hover:bg-indigo-50 transition-colors duration-150">
+                            <th scope="row" class="font-medium">${rankIcon}</th>
+                            <td class="font-medium text-gray-800">${participant.participant_name}</td>
+                            <td class="text-indigo-600 font-semibold">${participant.score}</td>
+                            <td>${participant.correct_answers}/${participant.total_answers}</td>
+                            <td>${accuracyRate}%</td>
+                        </tr>
+                    `;
+                });
+
+                html += `
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                `;
+
+                // 生成问题统计HTML
+                html += `
+                    <h2 class="h4 mb-4 text-indigo-700 font-semibold">
+                        <i class="bi bi-bar-chart me-2"></i> 问题统计
+                    </h2>
+                `;
+
+                // 为每个问题添加统计图表
+                statistics.questions.forEach((question, index) => {
+                    const canvasId = `questionChart-${index}`;
+                    
+                    html += `
+                        <div class="bg-white rounded-xl shadow-md overflow-hidden mb-6 border border-gray-100">
+                            <div class="p-5 bg-gradient-to-r from-indigo-50 to-purple-50 border-b border-gray-100">
+                                <h5 class="text-lg font-medium text-indigo-800">问题 ${index + 1}: ${question.question_text}</h5>
+                                <p class="text-sm text-gray-600">正确率: ${question.accuracy_rate}%</p>
+                            </div>
+                            <div class="p-5">
+                                <div class="mb-4">
+                                    <canvas id="${canvasId}" height="200"></canvas>
+                                </div>
+                                
+                                <div class="mt-6">
+                                    <h6 class="font-medium text-gray-700 mb-3">选项统计:</h6>
+                                    <ul class="list-group space-y-3">
+                            `;
+
+                    // 添加每个选项的统计
+                    question.options.forEach(option => {
+                        let optionClass = '';
+                        if (option.is_correct) optionClass = 'list-group-item-success';
+                        
+                        html += `
+                            <li class="list-group-item ${optionClass} rounded-lg border border-gray-200">
+                                <div class="d-flex justify-content-between">
+                                    <span class="font-medium">${option.option_text}</span>
+                                    <span class="text-gray-700 font-medium">${option.count} (${option.percentage}%)</span>
+                                </div>
+                                <div class="mt-1">
+                                    <div class="progress rounded-full h-2">
+                                        <div class="progress-bar ${option.is_correct ? 'bg-success' : 'bg-indigo-500'} rounded-full transition-all duration-500 ease-in-out" 
+                                             role="progressbar" 
+                                             style="width: ${option.percentage}%" 
+                                             aria-valuenow="${option.percentage}" 
+                                             aria-valuemin="0" 
+                                             aria-valuemax="100">
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                        `;
+                    });
+
+                    html += `
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                // 设置内容并绘制图表
+                statisticsContent.innerHTML = html;
+                
+                // 绘制每个问题的图表
+                statistics.questions.forEach((question, index) => {
+                    const canvasId = `questionChart-${index}`;
+                    const ctx = document.getElementById(canvasId).getContext('2d');
+                    
+                    const labels = question.options.map(option => option.option_text);
+                    const data = question.options.map(option => option.count);
+                    const backgroundColor = question.options.map(option => 
+                        option.is_correct ? '#34d399' : '#818cf8'
+                    );
+                    
+                    new Chart(ctx, {
+                        type: 'bar',
+                        data: {
+                            labels: labels,
+                            datasets: [{
+                                label: '选择次数',
+                                data: data,
+                                backgroundColor: backgroundColor,
+                                borderWidth: 0,
+                                borderRadius: 6
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: {
+                                legend: {
+                                    display: false
+                                },
+                                tooltip: {
+                                    callbacks: {
+                                        label: function(context) {
+                                            const label = context.label || '';
+                                            const value = context.raw || 0;
+                                            const total = data.reduce((a, b) => a + b, 0);
+                                            const percentage = total > 0 ? ((value / total) * 100).toFixed(1) : 0;
+                                            return `${label}: ${value} (${percentage}%)`;
+                                        }
+                                    }
+                                }
+                            },
+                            scales: {
+                                y: {
+                                    beginAtZero: true,
+                                    ticks: {
+                                        precision: 0
+                                    },
+                                    grid: {
+                                        drawBorder: false,
+                                        color: '#f0f0f0'
+                                    }
+                                },
+                                x: {
+                                    grid: {
+                                        display: false
+                                    }
+                                }
+                            }
+                        }
+                    });
+                });
+            }
+
+            // 日期格式化函数
+            function formatDate(dateString) {
+                const date = new Date(dateString);
+                const year = date.getFullYear();
+                const month = String(date.getMonth() + 1).padStart(2, '0');
+                const day = String(date.getDate()).padStart(2, '0');
+                const hours = String(date.getHours()).padStart(2, '0');
+                const minutes = String(date.getMinutes()).padStart(2, '0');
+                
+                return `${year}-${month}-${day} ${hours}:${minutes}`;
+            }
+        });
+    </script>
+    
+    <!-- 页脚 -->
+    <footer class="bg-indigo-900 text-white py-6 mt-10">
+        <div class="container">
+            <div class="text-center">
+                <p class="mb-2">© 2023 知识大闯关 - 教育问答游戏平台</p>
+                <p class="text-indigo-200 text-sm">让学习变得更有趣、更高效</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

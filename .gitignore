@@ -1,0 +1,54 @@
+# 虚拟环境
+venv/
+.env
+
+# 数据库文件
+*.db
+*.sqlite3
+
+# Python字节码
+__pycache__/
+*.py[cod]
+*$py.class
+
+# 日志文件
+*.log
+
+# IDE文件
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 操作系统文件
+.DS_Store
+Thumbs.db
+
+# 构建文件
+build/
+dist/
+*.egg-info/
+
+# 测试覆盖率
+.coverage
+htmlcov/
+
+# 本地配置文件
+local_settings.py
+
+# 临时文件
+*.tmp
+*.temp
+.cache/
+
+# 打包文件
+*.zip
+*.tar.gz
+*.rar
+
+# Node.js相关（如果需要）
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
