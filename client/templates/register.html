@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>注册 - 教育问答游戏</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            background-attachment: fixed;
+            color: #333;
+        }
+        
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            margin-top: 2rem !important;
+            margin-bottom: 2rem !important;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .form-container {
+            max-width: 500px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .form-control:focus {
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+            border-color: #667eea;
+        }
+        
+        .btn-primary {
+            background-color: #667eea;
+            border-color: #667eea;
+        }
+        
+        .btn-primary:hover {
+            background-color: #5a67d8;
+            border-color: #5a67d8;
+        }
+        
+        /* 波浪装饰 */
+        .wave {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="rgba(102, 126, 234, 0.1)" d="M0,224L48,213.3C96,203,192,181,288,181.3C384,181,480,203,576,218.7C672,235,768,245,864,229.3C960,213,1056,171,1152,165.3C1248,160,1344,192,1392,208L1440,224L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+            background-size: cover;
+            background-position: center;
+            z-index: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 装饰元素 -->
+        <div class="decoration decoration-1">
+            <i class="bi bi-lightbulb-fill"></i>
+        </div>
+        <div class="decoration decoration-2">
+            <i class="bi bi-question-circle-fill"></i>
+        </div>
+        
+        <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm mb-5">
+            <div class="container">
+                <a class="navbar-brand" href="/">教育小测验</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="切换导航">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <div class="navbar-nav me-auto">
+                        <a href="/" class="nav-link text-gray-700 hover:text-indigo-600">首页</a>
+                        <a href="/create" class="nav-link text-gray-700 hover:text-indigo-600">创建游戏</a>
+                        <a href="/join" class="nav-link text-gray-700 hover:text-indigo-600">加入游戏</a>
+                    </div>
+                    <div class="navbar-nav">
+                        <a href="/login" class="nav-link text-gray-700 hover:text-indigo-600">登录</a>
+                        <a href="/register" class="nav-link text-gray-700 hover:text-indigo-600">注册</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        
+        <div class="form-container">
+            <header class="text-center mb-5">
+                <h1 class="display-4">创建账号</h1>
+                <p class="lead">加入我们的学习社区，开始你的知识之旅！</p>
+            </header>
+            
+            <form id="registerForm" method="POST" action="/register">
+                <div class="mb-4">
+                    <label for="username" class="form-label">用户名</label>
+                    <input type="text" class="form-control" id="username" name="username" placeholder="请输入用户名" required>
+                </div>
+                <div class="mb-4">
+                    <label for="email" class="form-label">电子邮箱</label>
+                    <input type="email" class="form-control" id="email" name="email" placeholder="请输入电子邮箱" required>
+                </div>
+                <div class="mb-4">
+                    <label for="password" class="form-label">密码</label>
+                    <input type="password" class="form-control" id="password" name="password" placeholder="请设置密码" required>
+                    <small class="form-text text-muted">密码长度至少8位，包含字母和数字</small>
+                </div>
+                <div class="mb-4">
+                    <label for="confirmPassword" class="form-label">确认密码</label>
+                    <input type="password" class="form-control" id="confirmPassword" name="confirmPassword" placeholder="请再次输入密码" required>
+                </div>
+                <div class="mb-4">
+                    <label for="role" class="form-label">用户角色</label>
+                    <select class="form-control" id="role" name="role" required>
+                        <option value="student">学生</option>
+                        <option value="teacher">教师</option>
+                    </select>
+                </div>
+                
+                <div class="mb-4 text-center">
+                    <button type="submit" class="btn btn-primary btn-lg w-100">注册</button>
+                </div>
+                
+                <div id="message" class="text-center mb-4"></div>
+                
+                <div class="text-center">
+                    <p>已有账号？<a href="/login">立即登录</a></p>
+                </div>
+            </form>
+        </div>
+        
+        <!-- 波浪装饰 -->
+        <div class="wave"></div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const registerForm = document.getElementById('registerForm');
+            const username = document.getElementById('username');
+            const email = document.getElementById('email');
+            const password = document.getElementById('password');
+            const confirmPassword = document.getElementById('confirmPassword');
+            
+            // 表单验证
+            registerForm.addEventListener('submit', function(e) {
+                let isValid = true;
+                
+                // 重置所有错误提示
+                document.querySelectorAll('.invalid-feedback').forEach(el => el.textContent = '');
+                document.querySelectorAll('.form-control').forEach(el => el.classList.remove('is-invalid'));
+                
+                // 验证用户名
+                if (!username.value.trim()) {
+                    showError(username, '用户名不能为空');
+                    isValid = false;
+                } else if (username.value.length < 3) {
+                    showError(username, '用户名长度至少为3个字符');
+                    isValid = false;
+                }
+                
+                // 验证邮箱
+                const emailPattern = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
+                if (!email.value.trim()) {
+                    showError(email, '邮箱不能为空');
+                    isValid = false;
+                } else if (!emailPattern.test(email.value)) {
+                    showError(email, '请输入有效的邮箱地址');
+                    isValid = false;
+                }
+                
+                // 验证密码
+                if (!password.value) {
+                    showError(password, '密码不能为空');
+                    isValid = false;
+                } else if (password.value.length < 8) {
+                    showError(password, '密码长度至少为8个字符');
+                    isValid = false;
+                } else if (!/(?=.*[A-Za-z])(?=.*\d)/.test(password.value)) {
+                    showError(password, '密码必须包含字母和数字');
+                    isValid = false;
+                }
+                
+                // 验证确认密码
+                if (!confirmPassword.value) {
+                    showError(confirmPassword, '请确认密码');
+                    isValid = false;
+                } else if (confirmPassword.value !== password.value) {
+                    showError(confirmPassword, '两次输入的密码不一致');
+                    isValid = false;
+                }
+                
+                if (!isValid) {
+                    e.preventDefault();
+                }
+            });
+            
+            // 辅助函数：显示错误信息
+            function showError(inputElement, message) {
+                // 创建或获取错误提示元素
+                let errorElement = document.getElementById(inputElement.id + 'Error');
+                if (!errorElement) {
+                    errorElement = document.createElement('div');
+                    errorElement.className = 'invalid-feedback';
+                    errorElement.id = inputElement.id + 'Error';
+                    inputElement.parentNode.appendChild(errorElement);
+                }
+                errorElement.textContent = message;
+                inputElement.classList.add('is-invalid');
+            }
+            
+            // 添加输入事件监听器以实时清除错误状态
+            [username, email, password, confirmPassword].forEach(input => {
+                input.addEventListener('input', function() {
+                    this.classList.remove('is-invalid');
+                    const errorElement = document.getElementById(this.id + 'Error');
+                    if (errorElement) {
+                        errorElement.textContent = '';
+                    }
+                });
+            });
+        });
+        
+        function showMessage(message, type) {
+            const messageElement = document.getElementById('message');
+            messageElement.innerHTML = `<div class="alert alert-${type}">${message}</div>`;
+            setTimeout(() => {
+                messageElement.innerHTML = '';
+            }, 5000);
+        }
+    </script>
+</body>
+</html>

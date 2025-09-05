@@ -179,7 +179,6 @@ document.addEventListener('DOMContentLoaded', function() {
         submitBtn.innerHTML = '<i class="bi bi-spinner bi-spin mr-2"></i> 创建中...';
         
         const quizTitle = document.getElementById('quizTitle').value;
-        const createdBy = document.getElementById('createdBy').value;
         const questionTimeLimit = document.getElementById('questionTimeLimit').value;
         const pointSystem = document.getElementById('pointSystem').value;
         
@@ -221,7 +220,6 @@ document.addEventListener('DOMContentLoaded', function() {
         
         const quizData = {
             title: quizTitle,
-            created_by: createdBy,
             question_time_limit: parseInt(questionTimeLimit),
             point_system: pointSystem,
             questions: questions

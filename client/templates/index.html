@@ -174,10 +174,22 @@
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="collapse navbar-collapse" id="navbarNav">
-                    <div class="navbar-nav">
+                    <div class="navbar-nav me-auto">
                         <a href="/" class="nav-link text-gray-700 hover:text-indigo-600">首页</a>
                         <a href="/create" class="nav-link text-gray-700 hover:text-indigo-600">创建游戏</a>
                         <a href="/join" class="nav-link text-gray-700 hover:text-indigo-600">加入游戏</a>
+                    </div>
+                    <div class="navbar-nav">
+                        {% if current_user.is_authenticated %}
+                            <span class="nav-item nav-link">欢迎, {{ current_user.username }}</span>
+                            {% if current_user.role in ['teacher', 'admin'] %}
+                                <a href="/admin/dashboard" class="nav-link text-gray-700 hover:text-indigo-600">管理面板</a>
+                            {% endif %}
+                            <a href="/logout" class="nav-link text-gray-700 hover:text-indigo-600">注销</a>
+                        {% else %}
+                            <a href="/login" class="nav-link text-gray-700 hover:text-indigo-600">登录</a>
+                            <a href="/register" class="nav-link text-gray-700 hover:text-indigo-600">注册</a>
+                        {% endif %}
                     </div>
                 </div>
             </div>

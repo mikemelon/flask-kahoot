@@ -66,12 +66,21 @@ document.addEventListener('DOMContentLoaded', function() {
         // 创建Socket.IO连接
         const socket = io();
         
-        // 发送加入游戏请求
-        socket.emit('join_quiz', {
+        // 准备加入游戏的数据
+        const joinData = {
             quiz_code: quizCode,
             participant_name: participantName,
             role: 'participant'
-        });
+        };
+        
+        // 如果存在当前用户ID（已登录），添加到数据中
+        const currentUserIdInput = document.getElementById('currentUserId');
+        if (currentUserIdInput) {
+            joinData.user_id = currentUserIdInput.value;
+        }
+        
+        // 发送加入游戏请求
+        socket.emit('join_quiz', joinData);
         
         // 监听加入成功响应
         socket.on('joined_quiz', function(data) {
